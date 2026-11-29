@@ -7,7 +7,7 @@ updates:
       interval: weekly
       timezone: Asia/Tokyo
     groups:
-      # Symfony は 8.1.* でそろえて上げる
+      # Symfony は 8.1.* でそろえて上げる（8.2 などのマイナー更新は下の ignore で止める）
       symfony:
         patterns: ["symfony/*"]
       twig:
@@ -23,6 +23,37 @@ updates:
       # Symfony のメジャー更新は計画して上げる（composer.json の extra.symfony.require とも揃える必要がある）
       - dependency-name: "symfony/*"
         update-types: ["version-update:semver-major"]
+      # 8.1.* で指定している Symfony 本体の部品は、マイナー更新（8.2 など）も計画して上げる。
+      # Dependabot は composer.json の指定を部品ごとに書き換えるため、8.1 と 8.2 が混ざってしまう。
+      # symfony/* の一括指定にしないのは、polyfill（1.x）・contracts（3.x）・flex のマイナー更新まで止めないため
+      - dependency-name: "symfony/asset"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/asset-mapper"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/browser-kit"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/clock"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/console"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/css-selector"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/dotenv"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/framework-bundle"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/http-client"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/rate-limiter"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/runtime"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/twig-bundle"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/validator"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/yaml"
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /

@@ -232,9 +232,10 @@ final class HeadMetaTest extends WebTestCase
 
         self::assertSame('UMIYOMI｜風・波・うねりの予報を出航前に確認', trim($crawler->filter('head title')->text()));
         $description = (string) $crawler->filter('head meta[name="description"]')->attr('content');
-        self::assertSame(self::HOME_DESCRIPTION, $description);
-        // 検索結果で省略されにくい長さに収める（007 FR-010）
+        // 検索結果で省略されにくい長さに収める（007 FR-010）。assertSame の後だと
+        // PHPStan が定数の長さで判定して「常に true」とみなすため、先に確かめる
         self::assertLessThanOrEqual(120, mb_strlen($description));
+        self::assertSame(self::HOME_DESCRIPTION, $description);
         self::assertSame($description, $this->meta($crawler, 'og:description'));
         // 登録を許可するのはトップだけ（FR-011）
         self::assertCount(0, $crawler->filter('head meta[name="robots"]'));

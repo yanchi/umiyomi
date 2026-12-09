@@ -49,6 +49,10 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict --no-check-publish
 
+      # Dependabot は Flex の extra.symfony.require を見ないため、Symfony の部品が 8.1 と 8.2 で混ざっていないか確かめる
+      - name: Check Symfony versions in composer.lock
+        run: composer lint:symfony-lock
+
       - name: Check code style (PHP-CS-Fixer / twig-cs-fixer)
         run: composer cs
 

@@ -54,6 +54,44 @@ updates:
         update-types: ["version-update:semver-minor"]
       - dependency-name: "symfony/yaml"
         update-types: ["version-update:semver-minor"]
+      # 以下は間接依存の部品。Dependabot は extra.symfony.require（Flex の制限）を見ないため、
+      # ここで止めないと dev-tools などの更新のついでに 8.2 へ上がり、8.1 と混ざってしまう
+      - dependency-name: "symfony/cache"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/config"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/dependency-injection"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/dom-crawler"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/error-handler"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/event-dispatcher"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/filesystem"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/finder"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/http-foundation"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/http-kernel"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/options-resolver"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/process"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/routing"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/stopwatch"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/string"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/twig-bridge"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/var-dumper"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "symfony/var-exporter"
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: /
